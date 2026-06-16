@@ -34,10 +34,11 @@
           buildInputs = [ pythonEnv ];
         };
 
-        # Heimdall Metadata
+        # Heimdall Metadata. `deploy` names a flake app/package attr; the agent
+        # runs `nix run <flake>#default` for it.
         heimdall-manifest = {
           commands = {
-            deploy = "${run-script}/bin/run-api";
+            deploy = "default";
           };
           healthcheck_url = "http://127.0.0.1:5000/";
         };

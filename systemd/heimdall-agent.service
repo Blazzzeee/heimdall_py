@@ -1,17 +1,19 @@
 [Unit]
-Description=Heimdall Agent (tmux wrapper)
+Description=Heimdall node agent
 After=network-online.target
 Wants=network-online.target
 
 [Service]
-Type=oneshot
+Type=simple
 WorkingDirectory=%h/heimdall_py
 EnvironmentFile=-%h/heimdall_py/.env
-Environment=PATH=/usr/bin:/bin:/usr/sbin:/sbin
-ExecStart=/bin/bash -lc "%h/heimdall_py/start-agent.sh"
-ExecStop=/usr/bin/tmux kill-session -t heimdall-agent
-RemainAfterExit=yes
-KillMode=none
+# The agent execs `nix run`, so nix must be on PATH.
+Environment=PATH=%h/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:/usr/bin:/bin
+Environment=HEIMDALL_STATE_FILE=%h/heimdall_py/agent-state.json
+Environment=HEIMDALL_LOG_DIR=%h/heimdall_py/logs
+ExecStart=%h/.nix-profile/bin/heimdall-agent
+Restart=on-failure
+RestartSec=2
 
 [Install]
 WantedBy=default.target
