@@ -1,7 +1,23 @@
+# Go
+*.test
+*.out
+/bin/
+
+# Nix build outputs
+result
+result-*
+
+# direnv
 .direnv/
-.envrc
+
+# Secrets / local runtime state
 .env
-.venv
-__pycache__/
-logs/
 heimdall.db
+heimdall.db-shm
+heimdall.db-wal
+agent-state.json
+state.json
+logs/
+alert_config.json
+health_monitors.json
+.claude_state.json

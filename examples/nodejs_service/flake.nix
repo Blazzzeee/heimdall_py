@@ -34,7 +34,7 @@
         # Heimdall Metadata
         heimdall-manifest = {
           commands = {
-            deploy = "${run-script}/bin/run-node";
+            deploy = "default";
           };
           healthcheck_url = "http://127.0.0.1:3000/";
         };

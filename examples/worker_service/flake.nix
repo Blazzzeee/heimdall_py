@@ -35,7 +35,7 @@
 
         heimdall-manifest = {
           commands = {
-            deploy = "${run-script}/bin/run-worker";
+            deploy = "default";
           };
         };
       }
